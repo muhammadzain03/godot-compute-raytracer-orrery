@@ -1,0 +1,119 @@
+# Assignment 04 Declaration and Reflection
+
+How to read this file:
+
+- Quoted blocks are the course form, as given.
+- **Question** is the prompt from that form.
+- **Answer** is what I wrote.
+
+---
+
+## 1. Integrity Pledge and Learning Intent
+
+> By submitting this file, I certify that the work in this assignment is my own original work. I understand that I am fully responsible for all content, code, and explanations submitted. I have documented all sources of assistance, including human collaborators, traditional resources, and Generative AI tools.
+
+**Question.** Before starting this assignment, my intention for using (or not using) AI tools to support my learning was:
+
+- I plan to use GenAI as an interactive tutor/study aid.
+- I plan to use GenAI only for debugging or syntax help.
+- I do not plan to use GenAI for this assignment.
+
+**Answer.** I plan to use GenAI as an interactive tutor/study aid.
+
+**Question.** State briefly how you intended GenAI to support your learning.
+
+**Answer.** I use the same process on every project, including this real-time ray-traced orrery. I start by working through the problem myself. I write down what the program has to do, then I research it: course material, online sources, Stack Overflow, and other GitHub repos. I do not ask GenAI to explain the assignment until I already know what I am building and how I want to build it. For example, I calculated most of the globe's positions and vectors before even making my plan.
+
+After that, GenAI supports the work I already started. I turn my notes into a staged build plan (`PLAN.md`), apply that plan myself as far as I can, and use GenAI to check what I wrote.
+
+> Failure to disclose the actual use of GenAI tools constitutes a breach of academic integrity and will be handled under Academic Misconduct procedures.
+
+---
+
+## 2. Human Collaborators
+
+> List names of any students you discussed high-level logic with, or TAs/instructors who assisted you.
+
+**Question.** Sources?
+
+**Answer.** My tutorial TA, Katherine Hou, assisted me with the previous tutorial exercise, which used the same starter code as this assignment. That helped me understand the assignment and how to approach ray-sphere intersection, orbit transformations, Phong lighting, and shadow rays.
+
+---
+
+## 3. Traditional Resources
+
+> List any documentation, textbooks, or reference sites used (for example, cppreference.com, language specs, course notes).
+
+**Question.** Sources?
+
+**Answer.**
+
+- CPSC 453 Homework 4 starter project (Godot 4 compute-shader ray tracer: `ray_tracer.gd`, `camera_rig.gd`, `raytrace.glsl`).
+- Course lecture slides, Godot 4 docs (RenderingDevice, RDShaderFile), the GLSL spec, Phong shading references, and Earth/Moon tilt and orbit references.
+
+---
+
+## 4. Generative AI Process and Reflection
+
+> Usage of GenAI must be explicitly documented and reflected upon. Credit will only be given for work that is demonstrably your own.
+
+**Question.** Did you use Generative AI for this assignment?
+
+**Answer.** Yes.
+
+### a. Tools and versions used
+
+> For example, ChatGPT 4o, Claude 3.5 Sonnet.
+
+**Question.** Which tools and versions did you use?
+
+**Answer.** Claude Opus 5.0 (Anthropic), in the Claude Code command-line tool, to make a build plan from my understanding. After that, as usual, I worked in Cursor IDE with "Auto" mode, where the AI would fix any compilation or indentation errors. 
+
+### b. Actual use vs. intent
+
+> Describe how you actually used the tool(s). Did your usage align with your initial learning intent? State specific prompts or use-cases (for example, explaining error messages, brainstorming edge cases, reviewing conceptual understanding).
+
+**Question.** How did you actually use the tools, and did that match your intent?
+
+**Answer.** I wrote a staged implementation plan (`PLAN.md`) and completed Stages 0–2 before asking Claude for help: texture slots, the four textured spheres, the lock-step orbits and spins, and the tidally locked Moon. I did not ask the AI to complete my code. I used it to understand commands, check my math, and confirm where something is imported in the starter code, so I could get a better grasp of the code that was already there.
+
+Then I tested the project in Godot. I had been testing alongside the code, and the last pass was more like integration testing. Claude also helped me convert this file from text to Markdown so it is easier to read.
+
+**Prompts**
+
+- Check my final implementation of Homework 04, then clean the project of any unused files.
+- Check my implementation for shadow rays and tilts.
+- What should I name the repo, and what should the description be?
+- Check the plan and make sure it is updated correctly. Then push everything to the repo.
+- Convert the reflection file from text to Markdown for better readability.
+
+**Use cases.** Implementing the planned stages, testing, version control, and documentation.
+
+### c. Critical evaluation
+
+> How did you verify the accuracy of the outputs generated by the AI? Describe any instances where the tool gave incorrect, suboptimal, or misleading guidance, and how you corrected it.
+
+**Question.** How did you check the AI's output, and where was it wrong?
+
+**Answer.** Claude compiled the shader in Godot with no errors and ran the scene at 60 FPS with no runtime errors. After that, I went through everything myself in Godot and tested the implementation.
+
+The testing included images of:
+
+- the solar and lunar eclipses
+- the seasons caused by Earth's tilt
+- the Moon above and below the ecliptic
+- the same face of the Moon toward Earth
+
+The main correction the AI gave me was the tilt angles, after I made a small mistake in my own calculation: 23.44°, 5.14°, 1.54°, and 5.14° + 1.54° = 6.68°. I verified those numbers myself afterward.
+
+**Incorrect output I found.** Claude first said an eclipse cycle takes about 7.9 s of holding Right Arrow, with the lunar eclipse 3.9 s after the solar one. That used the Moon's orbit around Earth and ignored that Earth also moves around the Sun. The correct values are about 8.6 s and 4.3 s: (11/12)·t = 2π gives t ≈ 6.85 time units, at 0.8 units/s. The corrected numbers are in `PLAN.md`.
+
+### d. Influence on the final submission and learning
+
+> Reflect on how using (or intentionally avoiding) GenAI influenced your final submission. How did this tool impact your understanding of the core concepts in this assignment compared to working through them without AI assistance?
+
+**Question.** How did GenAI affect your submission and your understanding?
+
+**Answer.**
+
+GenAI helps me to speed up the process. For example, if I do not know a specific concept, I can learn it in minutes on a lower AI model. That really helps boost up the whole process. Other than that, as mentioned above, AI for me is more like a tutor guide. It helps me implement new techniques that doesn't just solve compilation problems, but rather builds up my understanding of "how to write good code." 

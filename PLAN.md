@@ -13,7 +13,7 @@
 | **Bonus 1**: Shadow Rays (Solar & Lunar Eclipses) | +2 | `shaders/raytrace.glsl` |
 | **Bonus 2**: Earth & Lunar Axial/Orbital Tilts | +4 | `shaders/raytrace.glsl` |
 | **TA Demo** (Tutorial walkthrough in MS 239) | 10 | Live run + code explanation |
-| **Declaration & Reflection File** | 2 | `DECLARARION AND REFLECTION.txt` |
+| **Declaration & Reflection File** | 2 | `DECLARATION AND REFLECTION.md` |
 | **Total** | **27 (+6 bonus)** | |
 
 ---
@@ -27,7 +27,7 @@
 - `scripts/ray_tracer.gd` — Sets up `RenderingDevice`, buffers, 4 texture slots, push constants, and compute dispatch
 - `shaders/raytrace.glsl` — GLSL `#version 450` compute shader where all raytracing, animation, shading, shadows, and tilts live
 - `textures/` — `sun.jpg`, `earth.jpg`, `moon.jpg`, `background.jpg`
-- `DECLARARION AND REFLECTION.txt` — Required submission document
+- `DECLARATION AND REFLECTION.md` — Required submission document
 - `.gitignore` — keeps the `.godot/` import cache out of version control
 
 ### Interface Contract (Do Not Break)
@@ -313,6 +313,6 @@ Be ready to walk through:
 6. The 3 tilt transforms (`-23.44°`, `+5.14°`, `-1.54°`) and why `5.14° + 1.54° = 6.68°`.
 
 ### Gradescope Submission Checklist
-- [ ] Complete `DECLARARION AND REFLECTION.txt` thoroughly and honestly (**2 points**). *(Double-check whether Gradescope expects the provided filename spelling or `DECLARATION AND REFLECTION.txt`.)*
+- [ ] Complete `DECLARATION AND REFLECTION.md` thoroughly and honestly (**2 points**). *(Renamed from the provided `DECLARARION AND REFLECTION.txt`; double-check Gradescope accepts the new name.)*
 - [ ] Remove development-only files (such as this `PLAN.md`) if you want a clean submission archive.
 - [ ] Package the complete Godot 4 project (`project.godot`, `icon.svg`, `scenes/`, `scripts/`, `shaders/`, `textures/`, and the Declaration & Reflection file) and test launching it from the unpacked archive before uploading.
